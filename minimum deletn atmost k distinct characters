@@ -1,5 +1,3 @@
-https://leetcode.com/problems/minimum-deletions-for-at-most-k-distinct-characters/
-
 //minimum deletions atmost k distinct charcters ---
 
 class Solution {
