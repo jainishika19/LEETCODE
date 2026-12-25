@@ -1,0 +1,50 @@
+https://leetcode.com/problems/minimum-deletions-for-at-most-k-distinct-characters/
+
+//minimum deletions atmost k distinct charcters ---
+
+class Solution {
+public:
+//my approach 
+    int minDeletion(string s, int k) {
+       map<char,int>hash;
+       int cnt=0;
+        int n=s.size();
+        for(int i=0;i<n;i++){
+            hash[s[i]]++;
+
+        }
+
+// using multimap bcs map stored unique keys so some characters freq may lose
+// but multimap store even duplicate keys also 
+// 1->a
+// 1->b
+// 2->c
+
+// but in map 
+// 1->a
+// 2->c
+// 1->b dont store as it doesnt allow duplicate keys 
+
+multimap<int, char> sorted;
+
+for(auto x : hash)
+ {
+    sorted.insert({x.second, x.first});
+}
+int count=hash.size()-k;
+if(sorted.size()> k) {
+    for(auto it:sorted){
+    if(count>0){
+        cnt+=it.first;
+    count--;
+
+    }
+    else{
+        break;
+    }
+
+    }
+}
+        return cnt;
+    }
+};
